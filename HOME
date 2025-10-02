@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommandView: Amazon B2B Data Simplification Dashboard</title>
+    <!-- Use Poppins font for a modern, clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- BRAND PALETTE & VARIABLES --- */
+        :root {
+            --primary-green: #4CAF50;      /* Vibrant Green (Logo Match) */
+            --dark-blue: #0A3D62;          /* Corporate Dark Blue */
+            --light-blue: #2E86DE;         /* Action Blue */
+            --off-white: #f7f9fc;
+            --text-color: #333;
+            --secondary-text-color: #555;
+            --border-radius: 10px;
+        }
+
+        /* --- BASE STYLES & RESET --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--off-white);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            color: var(--dark-blue);
+            line-height: 1.2;
+        }
+        a {
+            text-decoration: none;
+            color: var(--light-blue);
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--primary-green);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #ffffff;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            /* Ensure the entire logo block is clickable and centered */
+            padding: 5px 0; 
+        }
+        .logo img {
+            height: 40px; 
+            margin-right: 10px;
+        }
+        .logo span {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+        nav ul li a {
+            font-weight: 500;
+            color: var(--secondary-text-color);
+        }
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        /* --- BUTTONS (Universal Style) --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px; /* Highly rounded pill shape */
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            background-color: #388E3C; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+        }
+        .btn-secondary {
+            background-color: var(--light-blue);
+            box-shadow: 0 4px 10px rgba(46, 134, 222, 0.3);
+        }
+        .btn-secondary:hover {
+            background-color: #256bbd;
+            box-shadow: 0 6px 12px rgba(46, 134, 222, 0.4);
+        }
+
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--off-white) 0%, #e0f2f1 100%); 
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800; /* Extra bold for impact */
+            margin-bottom: 25px;
+        }
+        .hero h1 strong {
+             color: var(--primary-green);
+        }
+        .hero p {
+            font-size: 22px;
+            color: var(--secondary-text-color);
+            margin-bottom: 50px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+        .hero .btn {
+            font-size: 20px;
+            padding: 18px 45px;
+        }
+
+        /* --- GENERAL SECTION STYLES --- */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        section:nth-child(odd) {
+            background-color: #ffffff;
+        }
+        section:nth-child(even) {
+            background-color: var(--off-white);
+        }
+        section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--secondary-text-color);
+            margin-bottom: 60px;
+        }
+
+        /* --- FEATURES GRID --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+        .feature-item {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary-green);
+        }
+        .feature-item .icon-box {
+            display: inline-flex;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-green);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #ffffff;
+        }
+        .feature-item h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .feature-item p {
+            font-size: 15px;
+            color: var(--secondary-text-color);
+        }
+
+        /* --- HOW IT WORKS STEPS --- */
+        .how-it-works-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .step-item {
+            padding: 30px;
+            border-radius: var(--border-radius);
+            /* Gradient for a premium look */
+            background: #ffffff;
+            border: 2px solid var(--primary-green);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .step-item .step-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: rgba(76, 175, 80, 0.1); /* Very faint number in the background */
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        .step-item h3 {
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--light-blue);
+        }
+        .step-item p {
+            color: var(--secondary-text-color);
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .testimonial-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: left;
+            border-left: 5px solid var(--primary-green);
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            font-size: 16px;
+            min-height: 80px;
+        }
+        .testimonial-card .author {
+            font-weight: 700;
+            color: var(--dark-blue);
+            display: block;
+            font-size: 18px;
+        }
+        .testimonial-card .author-title {
+            color: var(--secondary-text-color);
+            font-size: 14px;
+        }
+
+        /* --- CALL TO ACTION (CTA) --- */
+        .cta {
+            background: linear-gradient(100deg, var(--dark-blue) 0%, var(--light-blue) 100%); 
+            color: #ffffff;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .cta h2 {
+            color: #ffffff;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .cta h2::after {
+            background-color: #ffffff; 
+        }
+        .cta p {
+            font-size: 20px;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+        .cta .btn {
+            background-color: #ffffff; /* White button for maximum contrast */
+            color: var(--dark-blue);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .cta .btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: #cccccc;
+            padding: 50px 0 20px 0;
+            font-size: 15px;
+        }
+        footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: left;
+        }
+        footer .footer-col {
+            flex: 1 1 200px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+        footer h3 {
+            color: var(--primary-green); 
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        footer p, footer ul li {
+            color: #b0b0b0;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        footer ul li {
+            margin-bottom: 10px;
+        }
+        footer ul li a {
+            color: #cccccc;
+        }
+        footer ul li a:hover {
+            color: #ffffff;
+        }
+        .social-icons a {
+            color: #ffffff;
+            font-size: 24px;
+            margin-right: 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .social-icons a:hover {
+            opacity: 1;
+        }
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #1a517e;
+            text-align: center;
+            flex-basis: 100%;
+            color: #999;
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS (Mobile First) --- */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav {
+                width: 100%;
+            }
+            nav ul {
+                justify-content: center;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+            .btn-header-demo {
+                margin-top: 10px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            section h2 {
+                font-size: 32px;
+            }
+            .testimonial-card p {
+                min-height: auto; /* Allow height to collapse on mobile */
+            }
+            footer .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            footer .footer-col {
+                padding-right: 0;
+            }
+            .footer-col:last-child {
+                margin-bottom: 0;
+            }
+            .social-icons {
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <!-- LOGO IMAGE (retains the DSJH text in the image) -->
+                <img src="uploaded:LOGO 3 - FAVOURITE.png-bec0ce11-5274-4c3c-8e5e-240a34e64c2d" alt="CommandView Logo">
+                <!-- BRAND NAME TEXT -->
+                <span>CommandView</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn btn-secondary btn-header-demo">Book a Demo</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>CommandView: Maximise Profit.<br> Eliminate Amazon B2B Data <strong>Chaos</strong>.</h1>
+                <!-- UK spelling: optimise, labour -->
+                <p>Stop wasting valuable time compiling manual reports. CommandView instantly converts raw Amazon data (Vendor/Seller) into **real-time, profit-driving clarity.**</p>
+                <a href="#contact" class="btn">See the Clarity. Book a Demo.</a>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <h2>Why Choose CommandView?</h2>
+                <p class="section-subtitle">A dashboard engineered for superior Amazon B2B performance.</p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon-box">📊</div>
+                        <h3>Unified Data Dashboard</h3>
+                        <p>Access all your Amazon B2B sales, inventory, and operational data in one intuitive, easy-to-understand dashboard.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon-box">⚙️</div>
+                        <h3>Max-Efficiency Automated Reporting</h3>
+                        <p>Eliminate hours of manual **labour**. Automatically generate, schedule, and distribute performance reports, giving your team back valuable time.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon-box">💡</div>
+                        <h3>Actionable Insights</h3>
+                        <p>Don't just see data – understand it. Our powerful analytics deliver clear recommendations to boost your performance and margins.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon-box">🔒</div>
+                        <h3>Secure & Reliable</h3>
+                        <p>Built with enterprise-grade security, CommandView ensures your sensitive Amazon B2B data is always protected and compliant.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <div class="container">
+                <h2>How CommandView Simplifies Your Amazon Business</h2>
+                <div class="how-it-works-steps">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <h3>Seamless Amazon Integration </h3>
+                        <p>Securely link your Amazon Seller Central or Vendor Central accounts in minutes. Our integration is fast and requires no complex setup.</p>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <h3>Intelligent Data Processing</h3>
+                        <p>Our powerful engine aggregates and analyses your data, transforming raw numbers into meaningful visuals and metrics instantly.</p>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">3</span>
+                        <h3>Empower Your Decisions</h3>
+                        <p>Gain real-time insights and clear recommendations to **optimise** inventory, pricing, and sales strategies immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>Client Success Stories</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"CommandView has revolutionised how we manage our Amazon B2B sales. The dashboard is incredibly intuitive, and the insights are invaluable!"</p>
+                        <div class="author">Jane Doe</div>
+                        <div class="author-title">Operations Manager, B2B Supplies Inc.</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Finally, a tool that truly simplifies our complex Amazon data. We've seen a noticeable improvement in efficiency since implementing CommandView."</p>
+                        <div class="author">John Smith</div>
+                        <div class="author-title">E-commerce Director, Global Goods Ltd.</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The automated reporting alone saved us countless hours each week. CommandView is an essential tool for any serious Amazon B2B seller."</p>
+                        <div class="author">Sarah Lee</div>
+                        <div class="author-title">Head of Sales, Tech Solutions Co.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="cta">
+            <div class="container">
+                <h2>Ready to Reclaim Your Time and Profit?</h2>
+                <p>The most successful Amazon B2B brands use data, not guesswork. Contact us for a personalised, no-obligation demonstration today.</p>
+                <a href="mailto:info@commandview.com" class="btn">Get a Free Demo</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-col">
+                <h3>CommandView</h3>
+                <p>Complexity Simplified for Amazon B2B.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Connect</h3>
+                <p>Email: <a href="mailto:info@commandview.com">info@commandview.com</a></p>
+                <p>Phone: +44 (0)20 7946 0123</p>
+                <div class="social-icons">
+                    <!-- Placeholder icons updated for consistency -->
+                    <a href="#" aria-label="LinkedIn"><img src="https://via.placeholder.com/24/ffffff/0A3D62?text=in" alt="LinkedIn" style="height:24px;width:24px;border-radius:3px;"></a>
+                    <a href="#" aria-label="Twitter"><img src="https://via.placeholder.com/24/ffffff/0A3D62?text=X" alt="Twitter" style="height:24px;width:24px;border-radius:3px;"></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 CommandView. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
